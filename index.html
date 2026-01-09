@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Học Tiếng Trung Galaxy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/pinyin-pro"></script>
+</head>
+<body>
+    <div class="stars"></div><div class="twinkling"></div>
+    <div class="app-container">
+        <div class="tabs">
+            <button id="tab-flash" class="active" onclick="switchTab('flash')">Flashcard</button>
+            <button id="tab-search" onclick="switchTab('search')">Tìm kiếm</button>
+        </div>
+
+        <div id="flash-section">
+            <select id="topic-select" onchange="changeTopic()">
+                <option value="travel">Chủ đề: Du lịch</option>
+                <option value="life">Chủ đề: Đời sống</option>
+                <option value="cooking">Chủ đề: Nấu ăn</option>
+            </select>
+            <div class="card" onclick="showAnswer()">
+                <h1 id="hz">...</h1>
+                <div id="details" class="hidden">
+                    <p id="py" class="pinyin">...</p>
+                    <p id="vn" class="meaning">...</p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn-next" onclick="nextWord()">TỪ TIẾP THEO</button>
+                <button class="btn-show" onclick="showAnswer()">XEM ĐÁP ÁN</button>
+            </div>
+        </div>
+
+        <div id="search-section" class="hidden">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Nhập tiếng Việt...">
+                <button onclick="translateText()">DỊCH</button>
+            </div>
+            <div class="card">
+                <div id="loader" class="loader hidden"></div>
+                <h1 id="res-hz">?</h1>
+                <div id="res-details">
+                    <p id="res-py" class="pinyin"></p>
+                    <p id="res-vn" class="meaning"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
